@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovLMS Insight: Selección Maestra de Plataformas 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFCFB; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px;
+            max-height: 450px;
+        }
+        .platform-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .platform-card:hover { transform: translateY(-4px); }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+    <!-- Chosen Palette: Sandstone & Ocean (Warm Neutrals & Trusted Blues) -->
+    <!-- Application Structure Plan: 
+         La aplicación consolida las 7 plataformas definitivas tras las iteraciones de selección.
+         1. Requisitos Estratégicos: Pilares de IA, Accesibilidad y Datos.
+         2. Análisis de Madurez: Gráfico Radar comparativo.
+         3. Catálogo Inteligente: 7 Fichas (Moodle, Totara, Canvas, Blackboard, Docebo, Evolcampus y Cornerstone).
+         4. Motor de Recomendación: Filtrado por prioridades críticas de la administración.
+    -->
+    <!-- Visualization & Content Choices:
+         - Radar Chart (Chart.js): Contraste de estándares.
+         - Grid Dinámico: Para visualización de fichas técnicas.
+         - JS Filters: Clasificación Open Source vs Propietario.
+         CONFIRMACIÓN: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="text-slate-800 leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">G</div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">GovLMS <span class="text-teal-600 font-normal">Insight</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="scrollToId('hitos')" class="text-sm font-semibold text-slate-600 hover:text-teal-600 transition-colors">Hitos</button>
+                <button onclick="scrollToId('mercado')" class="text-sm font-semibold text-slate-600 hover:text-teal-600 transition-colors">Catálogo</button>
+                <button onclick="scrollToId('asesor')" class="text-sm font-semibold text-slate-600 hover:text-teal-600 transition-colors">Asesor</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-20 px-6 bg-gradient-to-b from-stone-100 to-transparent">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-6">
+                Estrategia eLearning <br>
+                <span class="text-teal-600">para la Transformación Pública</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-3xl mx-auto">
+                Análisis experto de las 7 soluciones líderes en el mercado para cumplir con los requisitos de IA agéntica, interoperabilidad y métricas de impacto en la administración.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="flex items-center gap-2 bg-white px-5 py-2.5 rounded-2xl shadow-sm border border-stone-200">
+                    <span class="text-teal-600">🧠</span>
+                    <span class="text-sm font-bold text-slate-700">Skills Graph AI</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-5 py-2.5 rounded-2xl shadow-sm border border-stone-200">
+                    <span class="text-teal-600">🏛️</span>
+                    <span class="text-sm font-bold text-slate-700">ENS Nivel Alto</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-5 py-2.5 rounded-2xl shadow-sm border border-stone-200">
+                    <span class="text-teal-600">📈</span>
+                    <span class="text-sm font-bold text-slate-700">SROI Educativo</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24 space-y-28">
+
+        <!-- Section 1: Strategic Requirements -->
+        <section id="hitos" class="animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Capacidades de Nueva Generación</h2>
+                    <p class="text-slate-600 mb-8">
+                        Para 2026, un LMS público no solo debe gestionar contenidos, sino convertirse en el motor de la <strong>soberanía tecnológica</strong> y el <strong>mapa de competencias</strong> del empleado público.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 bg-teal-50 text-teal-600 rounded-lg flex items-center justify-center mb-4 font-bold">01</div>
+                            <h4 class="font-bold mb-2">IA Agéntica</h4>
+                            <p class="text-xs text-slate-500">Tutores inteligentes que resuelven dudas y automatizan la gestión de proyectos formativos.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 bg-teal-50 text-teal-600 rounded-lg flex items-center justify-center mb-4 font-bold">02</div>
+                            <h4 class="font-bold mb-2">Métricas xAPI</h4>
+                            <p class="text-xs text-slate-500">Analítica profunda para medir la transferencia real de conocimiento al puesto de trabajo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100">
+                    <h4 class="text-center text-sm font-bold text-slate-400 uppercase mb-6 tracking-widest">Matriz de Desempeño Gov</h4>
+                    <div class="chart-container">
+                        <canvas id="gapRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Catalog -->
+        <section id="mercado">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12 border-b border-stone-200 pb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Plataformas de Referencia</h2>
+                    <p class="text-slate-600">Listado consolidado tras la auditoría técnica de soluciones de mercado.</p>
+                </div>
+                <div class="flex p-1 bg-stone-100 rounded-xl">
+                    <button onclick="filterPlatforms('all')" class="filter-btn active px-5 py-2 text-sm font-bold rounded-lg transition-all bg-white shadow-sm" id="btn-all">Todos</button>
+                    <button onclick="filterPlatforms('open')" class="filter-btn px-5 py-2 text-sm font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800" id="btn-open">Libre</button>
+                    <button onclick="filterPlatforms('proprietary')" class="filter-btn px-5 py-2 text-sm font-bold rounded-lg transition-all text-slate-500 hover:text-slate-800" id="btn-proprietary">Propietario</button>
+                </div>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JS Populates this -->
+            </div>
+        </section>
+
+        <!-- Section 3: Advisor -->
+        <section id="asesor" class="bg-teal-900 rounded-[3rem] p-10 md:p-20 text-white shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold mb-8 tracking-tight">Asesor de Selección Estratégica</h2>
+                <p class="text-teal-100 text-lg mb-12">¿Cuál es la prioridad crítica de su organismo en este momento?</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="getRec('security')" class="rec-btn flex flex-col items-center justify-center gap-3 bg-teal-800/40 hover:bg-teal-700 p-6 rounded-2xl border border-teal-700/50 transition-all">
+                        <span class="text-2xl">🛡️</span>
+                        <span class="font-bold text-sm tracking-wide">Seguridad & Soberanía</span>
+                    </button>
+                    <button onclick="getRec('talent')" class="rec-btn flex flex-col items-center justify-center gap-3 bg-teal-800/40 hover:bg-teal-700 p-6 rounded-2xl border border-teal-700/50 transition-all">
+                        <span class="text-2xl">🤝</span>
+                        <span class="font-bold text-sm tracking-wide">Talento & Desempeño</span>
+                    </button>
+                    <button onclick="getRec('innov')" class="rec-btn flex flex-col items-center justify-center gap-3 bg-teal-800/40 hover:bg-teal-700 p-6 rounded-2xl border border-teal-700/50 transition-all">
+                        <span class="text-2xl">🤖</span>
+                        <span class="font-bold text-sm tracking-wide">Innovación & IA</span>
+                    </button>
+                    <button onclick="getRec('norm')" class="rec-btn flex flex-col items-center justify-center gap-3 bg-teal-800/40 hover:bg-teal-700 p-6 rounded-2xl border border-teal-700/50 transition-all">
+                        <span class="text-2xl">📝</span>
+                        <span class="font-bold text-sm tracking-wide">Trazabilidad Normativa</span>
+                    </button>
+                </div>
+
+                <div id="rec-output" class="hidden mt-12 p-10 bg-white text-slate-900 rounded-3xl shadow-xl text-left animate-fade-in border-4 border-teal-100">
+                    <!-- Recommendation Result -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-50 py-16 px-6 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 grayscale opacity-60">
+                <div class="w-6 h-6 bg-slate-800 rounded flex items-center justify-center text-white font-bold text-xs">G</div>
+                <span class="text-sm font-bold text-slate-800 uppercase tracking-tighter">GovLMS Insight</span>
+            </div>
+            <p class="text-slate-400 text-[10px] uppercase tracking-[0.2em] font-bold">© 2026 Informe de Consultoría Técnica • Administración Digital España</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA SOURCE ---
+        const platforms = [
+            {
+                name: "Moodle Workplace",
+                type: "open",
+                url: "https://moodle.com/solutions/workplace/",
+                ia: 6, metrics: 8,
+                desc: "La evolución de Moodle para entornos corporativos y públicos. Su multitenencia nativa permite gestionar departamentos o sedes aisladas bajo una misma instancia.",
+                hitos: ["Multitenencia", "ENS Nivel Alto", "Reglas dinámicas"]
+            },
+            {
+                name: "Totara TXP",
+                type: "open",
+                url: "https://www.totaralearning.com/",
+                ia: 5, metrics: 9,
+                desc: "Suite que une LMS y gestión del desempeño. Excelente para administraciones que quieren vincular la formación con planes de carrera y evaluación continua.",
+                hitos: ["Desempeño", "Competencias", "Adaptable"]
+            },
+            {
+                name: "Canvas LMS",
+                type: "open",
+                url: "https://www.instructure.com/canvas",
+                ia: 8, metrics: 8,
+                desc: "Referente en usabilidad. Su enfoque en el usuario final garantiza tasas de adopción muy altas. Gran compatibilidad con el ecosistema LTI 1.3 Advantage.",
+                hitos: ["Líder UX", "App Nativa", "Fácil uso"]
+            },
+            {
+                name: "Blackboard Learn Ultra",
+                type: "proprietary",
+                url: "https://www.anthology.com/blackboard",
+                ia: 9, metrics: 9,
+                desc: "Robustez institucional con un fuerte enfoque en la accesibilidad automatizada (Anthology Ally) y asistentes de IA para el diseño instruccional.",
+                hitos: ["Accesibilidad Pro", "IA Design", "Escalabilidad"]
+            },
+            {
+                name: "Docebo",
+                type: "proprietary",
+                url: "https://www.docebo.com/",
+                ia: 10, metrics: 9,
+                desc: "La plataforma más innovadora con arquitectura headless. Su IA Harmony revoluciona el descubrimiento de contenido y el aprendizaje en el flujo de trabajo.",
+                hitos: ["Neural Search", "Headless", "IA Harmony"]
+            },
+            {
+                name: "Evolcampus",
+                type: "proprietary",
+                url: "https://www.evolcampus.com/",
+                ia: 7, metrics: 10,
+                desc: "LMS SaaS español imbatible en cumplimiento normativo (SEPE/FUNDAE). Trazabilidad de logs y tiempos de conexión validados para inspecciones.",
+                hitos: ["Informes SEPE", "Sencillez", "evolMentor"]
+            },
+            {
+                name: "Cornerstone Galaxy",
+                type: "proprietary",
+                url: "https://www.cornerstoneondemand.com/",
+                ia: 9, metrics: 10,
+                desc: "Suite integral de talento. Su motor 'Skills Graph' mapea las competencias de miles de empleados públicos para detectar brechas de formación críticas.",
+                hitos: ["Skills Graph AI", "Talento Integral", "Big Data Analytics"]
+            }
+        ];
+
+        // --- RENDER CATALOG ---
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = "";
+            const filtered = filter === 'all' ? platforms : platforms.filter(p => p.type === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "platform-card bg-white p-8 rounded-[2rem] border border-stone-200 shadow-sm flex flex-col animate-fade-in";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">${p.name}</h3>
+                        <span class="text-[9px] uppercase font-black px-2 py-1 rounded bg-stone-100 text-stone-500 tracking-widest">${p.type}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-8 leading-relaxed flex-grow">${p.desc}</p>
+                    <div class="space-y-5 mb-8">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                                <span>IA / Innovación</span>
+                                <span class="text-teal-600 font-black">${p.ia}/10</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-teal-500 h-full rounded-full" style="width: ${p.ia * 10}%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                                <span>Impacto / Analítica</span>
+                                <span class="text-blue-600 font-black">${p.metrics}/10</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: ${p.metrics * 10}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-stone-100 pt-6">
+                        <div class="flex flex-wrap gap-1.5 mb-8">
+                            ${p.hitos.map(h => `<span class="bg-teal-50 text-teal-700 text-[10px] px-2.5 py-1 rounded-full font-bold border border-teal-100/30">${h}</span>`).join('')}
+                        </div>
+                        <a href="${p.url}" target="_blank" class="flex items-center justify-center gap-2 bg-stone-900 text-white text-xs font-bold py-3.5 rounded-2xl hover:bg-teal-600 transition-colors">
+                            Explorar sitio oficial <span>↗</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterPlatforms(type) {
+            renderCatalog(type);
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('bg-white', 'shadow-sm', 'text-slate-800'));
+            document.getElementById(`btn-${type}`).classList.add('bg-white', 'shadow-sm', 'text-slate-800');
+        }
+
+        // --- RECOMMENDATION ENGINE ---
+        function getRec(criteria) {
+            const out = document.getElementById('rec-output');
+            out.classList.remove('hidden');
+            let content = "";
+
+            switch(criteria) {
+                case 'security':
+                    content = `
+                        <h4 class="text-2xl font-bold text-teal-800 mb-4 tracking-tight">Estrategia: Moodle Workplace / Totara</h4>
+                        <p class="text-slate-600 mb-6">Máximo control sobre la infraestructura y el código. La opción preferida para entornos que exigen soberanía digital plena y alojamiento On-Premise certificado bajo ENS Alto.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Independencia de proveedores de software cerrado.</li>
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Auditoría total del tratamiento de datos sensibles.</li>
+                        </ul>
+                    `;
+                    break;
+                case 'talent':
+                    content = `
+                        <h4 class="text-2xl font-bold text-teal-800 mb-4 tracking-tight">Estrategia: Cornerstone Galaxy</h4>
+                        <p class="text-slate-600 mb-6">Para administraciones masivas que necesitan unificar formación, evaluación del desempeño y planes de sucesión en una única fuente de verdad basada en datos.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Mapeo automatizado de competencias mediante IA.</li>
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Analítica predictiva para detectar brechas de talento institucional.</li>
+                        </ul>
+                    `;
+                    break;
+                case 'innov':
+                    content = `
+                        <h4 class="text-2xl font-bold text-teal-800 mb-4 tracking-tight">Estrategia: Docebo / Blackboard</h4>
+                        <p class="text-slate-600 mb-6">Liderazgo en innovación. IA que actúa como copiloto del alumno y facilita el descubrimiento de conocimiento profundo dentro de contenidos multimedia y documentos.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Búsqueda neuronal en vídeos y activos de aprendizaje.</li>
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Arquitectura moderna que reduce la fricción tecnológica.</li>
+                        </ul>
+                    `;
+                    break;
+                case 'norm':
+                    content = `
+                        <h4 class="text-2xl font-bold text-teal-800 mb-4 tracking-tight">Estrategia: Evolcampus</h4>
+                        <p class="text-slate-600 mb-6">La solución definitiva para organismos locales o autonómicos que dependen de la validación del SEPE y la FUNDAE para sus planes de formación territorial.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Registro de logs blindado y aceptado en inspecciones.</li>
+                            <li class="flex items-center gap-3"><span class="text-teal-500 font-bold">✓</span> Automatización total de la trazabilidad normativa española.</li>
+                        </ul>
+                    `;
+                    break;
+            }
+            out.innerHTML = content;
+            out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- CHARTS ---
+        function initRadar() {
+            const ctx = document.getElementById('gapRadarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['IA Agéntica', 'Accesibilidad RD 1112', 'Multitenencia', 'Talento & Gestión', 'Analítica xAPI'],
+                    datasets: [{
+                        label: 'LMS Estándar',
+                        data: [3, 5, 4, 4, 3],
+                        backgroundColor: 'rgba(168, 162, 158, 0.2)',
+                        borderColor: '#A8A29E',
+                        pointBackgroundColor: '#A8A29E',
+                        borderWidth: 2
+                    }, {
+                        label: 'Ecosistema Gov 2026',
+                        data: [9, 10, 8, 9, 10],
+                        backgroundColor: 'rgba(20, 184, 166, 0.2)',
+                        borderColor: '#14B8A6',
+                        pointBackgroundColor: '#14B8A6',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: { 
+                            beginAtZero: true, 
+                            max: 10, 
+                            ticks: { display: false },
+                            grid: { color: '#E7E5E4' },
+                            angleLines: { color: '#E7E5E4' },
+                            pointLabels: { font: { size: 10, weight: 'bold' }, color: '#666' }
+                        }
+                    },
+                    plugins: { 
+                        legend: { 
+                            position: 'bottom',
+                            labels: { font: { size: 12, weight: '600' }, padding: 20 }
+                        } 
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            initRadar();
+        });
+    </script>
+</body>
+</html>
